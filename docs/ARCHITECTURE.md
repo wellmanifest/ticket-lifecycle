@@ -2,7 +2,7 @@
 
 ```dsl
 DOCUMENT TICKET_LIFECYCLE
-VERSION 3
+VERSION 4
 LANGUAGE EN
 MODE STRICT
 POLICY "../.governance/manifest.json"
@@ -122,6 +122,37 @@ the controller recorded and validated it before the first implementation write.
 This preserves the authority boundary without manufacturing a history-only
 commit.
 
+### Acceptance criteria and intake
+
+Each acceptance criterion MUST identify an observable outcome and the conditions
+under which it holds. The bounded intent MUST give each criterion a stable
+identifier or reference and bind it to a verification method, expected result,
+and evidence type. A method MAY be derived from the accepted outcome within the
+authorized scope. For a regression, cover the reported failure and any existing
+behavior the request requires the change to preserve.
+
+A trusted request MAY express criteria as a checklist, a named outcome section,
+or prose. Intake MUST evaluate the content and its authority. For imported
+criteria, retain the exact source revision and the source text or reference from
+which each criterion was derived. A controller MAY normalize an unambiguous
+condition into the bounded intent within the existing authorization. Any new
+outcome, scope expansion, or unresolved product choice requires separate
+authority under the authorization rules below.
+
+When intake cannot represent an otherwise bounded criterion, record the source
+and route the format failure to the intake owner. Reserve owner-input state for
+an identified missing decision, unresolved outcome, or required owner
+authorization. A missing test environment, unavailable allocator, or rejected
+publication proof is a technical dependency with its own owner and evidence.
+
+For example, a request to repair Python cache setup in a managed workflow can
+say that a repository without a dependency manifest reaches the governance
+check, while a repository with a manifest still uses the cache. Verify both
+cases against the exact workflow under its declared runner profile. For an
+intent chronology repair, verify that the accepted intent is present in the
+tree of the first material commit and that the exact base/head passes the
+chronology gate.
+
 ## Authorization classes
 
 ```dsl
@@ -169,6 +200,14 @@ Exact-head trusted review and required checks precede merge. The protected
 delivery controller then applies `close` in its external lifecycle store and
 emits a receipt bound to the merge SHA, ticket and post-merge evidence. An
 applied close receipt must release the workstream.
+
+A draft remains eligible for diagnosis, authorized repair, and handoff. For a
+blocked draft, record the owner of the blocking dependency, the exact ticket
+and base/head, the failed or unavailable check, and the evidence that will
+trigger re-evaluation. Apply the protected readiness policy when the blocker
+clears. A required check that runs only after promotion remains a merge
+prerequisite. Wakeups and bounded retries follow the
+[Autonomy standard](https://github.com/wellmanifest/autonomy/blob/main/spec/AUTONOMY_STANDARD.md).
 
 The merge receipt is the terminal source of truth. It must not create a
 repository commit, closure branch or closure PR, and it does not require

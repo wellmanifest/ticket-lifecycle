@@ -1,0 +1,76 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-021",
+  "summary": "Define evidence based ticket acceptance criteria",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P2",
+    "origin": "regression"
+  },
+  "allowedPaths": [
+    "project/ticket-021/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/ARCHITECTURE.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "86d46df944146f3da2a44e83a30adde5f266be17",
+    "targetBranch": "main",
+    "outcome": "Define a verifiable acceptance contract and the evidence needed to resume a blocked draft.",
+    "nonGoals": [
+      "Changes to intake adapters and runtime deployment.",
+      "Changes to trusted review, merge policy, or request schemas."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Clarify the existing bounded intent and publication semantics in the ticket lifecycle specification.",
+      "components": [
+        {
+          "name": "ticket-lifecycle",
+          "paths": ["docs/ARCHITECTURE.md"]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the specification amendment through protected publication."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": ["python3 standard/conformance.py --all"],
+        "evidence": "Lifecycle conformance succeeds. The existing URLNI intake observation demonstrates the effect of normalizing a bounded request."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m unittest discover -s standard -p 'test_*.py'",
+          "./project/governance-check.sh --base origin/main --head HEAD"
+        ],
+        "evidence": "The tests and exact-head governance gate succeed. The Wellman chronology observation demonstrates why a late intent cannot satisfy the gate."
+      }
+    ]
+  }
+}
