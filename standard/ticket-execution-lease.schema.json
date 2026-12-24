@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://wellmanifest.dev/schemas/ticket-execution-lease/v1",
+  "$id": "https://wellmanifest.com/schemas/ticket-execution-lease/v1",
   "title": "Wellmanifest ticket execution lease",
   "oneOf": [
     {"$ref": "#/$defs/lease"},

@@ -385,7 +385,7 @@ def run_split_plan_selftest(
     grammar_bytes = grammar_path.read_bytes()
     if (
         json.loads(schema_bytes).get("$id")
-        != "https://wellmanifest.dev/schemas/split-plan/v1"
+        != "https://wellmanifest.com/schemas/split-plan/v1"
     ):
         raise error_cls("schema identity mismatch")
     if schema_digest != "PENDING" and digest_bytes(schema_bytes) != schema_digest:
