@@ -79,7 +79,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent
 SCHEMA_PATH = ROOT / "split-plan.schema.json"
 GRAMMAR_PATH = ROOT / "split-plan.v1.gbnf"
-SCHEMA_DIGEST = "b58f514650f97ee3a0acfa4ec49deb83bc829b1781fd1bacbd88ffcbd21b75e5"
+SCHEMA_DIGEST = "55fab2cfde52c2e21d1aa76769213d3981e15b4c7026760bba7380cca02a5bb6"
 GRAMMAR_DIGEST = "51fa704a4bec23ed22d4c20e502cf1a51d19847da0463cd18f0bb7c4ee70e4de"
 
 ROOT_KEYS = {

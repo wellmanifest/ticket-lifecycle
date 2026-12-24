@@ -352,7 +352,7 @@ def rejected_evaluation(
 def run_all() -> dict[str, Any]:
     schema = read_strict_json(SCHEMA_PATH, error_cls=ContractError)
     if (
-        schema["$id"] != "https://wellmanifest.dev/schemas/ticket-execution-lease/v1"
+        schema["$id"] != "https://wellmanifest.com/schemas/ticket-execution-lease/v1"
         or b"shell" in GRAMMAR_PATH.read_bytes().lower()
     ):
         raise ContractError("lease contract metadata or grammar is unsafe")
