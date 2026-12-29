@@ -1,0 +1,77 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-025",
+  "summary": "Close typed outputSchema definitions in standard/dockuri.json",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-025/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/dockuri.json",
+    "standard/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "0d4925d1eba0eecde06b26e8d31b1df72c4ba07f",
+    "targetBranch": "main",
+    "outcome": "Close all 5 bare_object outputSchema definitions in standard/dockuri.json (run_all, lease_run_all, split_plan_self_test, validate_split_plan, pending_projection) and verify live shapes in standard/test_dockuri_manifest.py.",
+    "nonGoals": [
+      "Do not change operation IDs, URIs, effects, runtimeRef, inputSchema, or grants_execution_authority: false.",
+      "Do not modify foreign worktree ticket-019."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Replace bare object outputSchemas in standard/dockuri.json with closed typed schemas matching live return payloads of standard/conformance.py, standard/lease_conformance.py, and standard/split_plan.py.",
+      "components": [
+        {
+          "name": "ticket-lifecycle-dockuri-manifest",
+          "paths": [
+            "standard/dockuri.json",
+            "standard/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Tighten outputSchema for all 5 bare_object operations in standard/dockuri.json to closed typed schemas."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s standard -p '*test*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 ruff check standard/test_dockuri_manifest.py"
+        ],
+        "evidence": "7 unittest tests pass (recursive schema closure + live shape assertions) and ruff passes."
+      }
+    ]
+  }
+}

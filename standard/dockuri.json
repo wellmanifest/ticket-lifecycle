@@ -20,7 +20,71 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "ok",
+          "positiveDocuments",
+          "adversarialRejected",
+          "schemaDigest",
+          "grammarDigest",
+          "splitPlanConformance"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "ok": {"type": "boolean"},
+          "positiveDocuments": {"type": "integer", "minimum": 0},
+          "adversarialRejected": {"type": "array", "items": {"type": "string"}},
+          "schemaDigest": {"type": "string"},
+          "grammarDigest": {"type": "string"},
+          "splitPlanConformance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "ok",
+              "planDigest",
+              "pendingProjection",
+              "adversarialRejected",
+              "schemaDigest",
+              "grammarDigest"
+            ],
+            "properties": {
+              "schema": {"type": "string"},
+              "ok": {"type": "boolean"},
+              "planDigest": {"type": "string"},
+              "pendingProjection": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "schema",
+                  "planRef",
+                  "parentTicket",
+                  "planDigest",
+                  "pendingTickets",
+                  "terminalTickets",
+                  "pendingEdges"
+                ],
+                "properties": {
+                  "schema": {"type": "string"},
+                  "planRef": {"type": "string"},
+                  "parentTicket": {"type": "string"},
+                  "planDigest": {"type": "string"},
+                  "pendingTickets": {"type": "array", "items": {"type": "string"}},
+                  "terminalTickets": {"type": "array", "items": {"type": "string"}},
+                  "pendingEdges": {
+                    "type": "array",
+                    "items": {"type": "array", "items": {"type": "string"}}
+                  }
+                }
+              },
+              "adversarialRejected": {"type": "array", "items": {"type": "string"}},
+              "schemaDigest": {"type": "string"},
+              "grammarDigest": {"type": "string"}
+            }
+          }
+        }
       }
     },
     {
@@ -38,7 +102,24 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "ok", "timing", "positiveDocuments", "adversarialRejected"],
+        "properties": {
+          "schema": {"type": "string"},
+          "ok": {"type": "boolean"},
+          "timing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ttlSeconds", "graceSeconds"],
+            "properties": {
+              "ttlSeconds": {"type": "integer", "minimum": 0},
+              "graceSeconds": {"type": "integer", "minimum": 0}
+            }
+          },
+          "positiveDocuments": {"type": "integer", "minimum": 0},
+          "adversarialRejected": {"type": "array", "items": {"type": "string"}}
+        }
       }
     },
     {
@@ -56,7 +137,50 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "ok",
+          "planDigest",
+          "pendingProjection",
+          "adversarialRejected",
+          "schemaDigest",
+          "grammarDigest"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "ok": {"type": "boolean"},
+          "planDigest": {"type": "string"},
+          "pendingProjection": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "planRef",
+              "parentTicket",
+              "planDigest",
+              "pendingTickets",
+              "terminalTickets",
+              "pendingEdges"
+            ],
+            "properties": {
+              "schema": {"type": "string"},
+              "planRef": {"type": "string"},
+              "parentTicket": {"type": "string"},
+              "planDigest": {"type": "string"},
+              "pendingTickets": {"type": "array", "items": {"type": "string"}},
+              "terminalTickets": {"type": "array", "items": {"type": "string"}},
+              "pendingEdges": {
+                "type": "array",
+                "items": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "adversarialRejected": {"type": "array", "items": {"type": "string"}},
+          "schemaDigest": {"type": "string"},
+          "grammarDigest": {"type": "string"}
+        }
       }
     },
     {
@@ -76,7 +200,102 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "kind",
+          "planRef",
+          "repositoryRef",
+          "parentTicket",
+          "sliceId",
+          "idempotencyKey",
+          "parent",
+          "completedSlice",
+          "successors",
+          "integrationOwnerTicket"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "kind": {"type": "string"},
+          "planRef": {"type": "string"},
+          "repositoryRef": {"type": "string"},
+          "parentTicket": {"type": "string"},
+          "sliceId": {"type": "string"},
+          "idempotencyKey": {"type": "string"},
+          "parent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "acceptedBaseSha",
+              "headSha",
+              "checkpointSha",
+              "checkpointReceiptRef",
+              "snapshotReceiptRef",
+              "secretScanReceiptRef"
+            ],
+            "properties": {
+              "acceptedBaseSha": {"type": "string"},
+              "headSha": {"type": "string"},
+              "checkpointSha": {"type": "string"},
+              "checkpointReceiptRef": {"type": "string"},
+              "snapshotReceiptRef": {"type": "string"},
+              "secretScanReceiptRef": {"type": "string"}
+            }
+          },
+          "completedSlice": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "allowedPaths",
+              "materialPaths",
+              "materialArtifactRefs",
+              "validationReceiptRefs",
+              "publicationState",
+              "terminalReceiptRef"
+            ],
+            "properties": {
+              "allowedPaths": {"type": "array", "items": {"type": "string"}},
+              "materialPaths": {"type": "array", "items": {"type": "string"}},
+              "materialArtifactRefs": {"type": "array", "items": {"type": "string"}},
+              "validationReceiptRefs": {"type": "array", "items": {"type": "string"}},
+              "publicationState": {"type": "string"},
+              "terminalReceiptRef": {"type": ["string", "null"]}
+            }
+          },
+          "successors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "nodeId",
+                "ticket",
+                "intentRef",
+                "allocationReceiptRef",
+                "allowedPaths",
+                "dependsOn",
+                "conflictsWith",
+                "integrationOwner",
+                "state",
+                "terminalReceiptRef"
+              ],
+              "properties": {
+                "nodeId": {"type": "string"},
+                "ticket": {"type": "string"},
+                "intentRef": {"type": "string"},
+                "allocationReceiptRef": {"type": "string"},
+                "allowedPaths": {"type": "array", "items": {"type": "string"}},
+                "dependsOn": {"type": "array", "items": {"type": "string"}},
+                "conflictsWith": {"type": "array", "items": {"type": "string"}},
+                "integrationOwner": {"type": "boolean"},
+                "state": {"type": "string"},
+                "terminalReceiptRef": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "integrationOwnerTicket": {"type": ["string", "null"]}
+        }
       }
     },
     {
@@ -96,7 +315,29 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "planRef",
+          "parentTicket",
+          "planDigest",
+          "pendingTickets",
+          "terminalTickets",
+          "pendingEdges"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "planRef": {"type": "string"},
+          "parentTicket": {"type": "string"},
+          "planDigest": {"type": "string"},
+          "pendingTickets": {"type": "array", "items": {"type": "string"}},
+          "terminalTickets": {"type": "array", "items": {"type": "string"}},
+          "pendingEdges": {
+            "type": "array",
+            "items": {"type": "array", "items": {"type": "string"}}
+          }
+        }
       }
     },
     {
