@@ -1,0 +1,123 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-ticket-lifecycle",
+  "repository": "https://github.com/wellmanifest/ticket-lifecycle",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "ticket_lifecycle_run_all",
+      "name": "ticket_lifecycle_run_all",
+      "uri": "proc://wellmanifest-ticket-lifecycle/conformance/run-all/v1",
+      "desc": "Run all read-only ticket-lifecycle conformance and adversarial checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/conformance.py:run_all",
+      "tags": ["ticket-lifecycle", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "ticket_lifecycle_lease_run_all",
+      "name": "ticket_lifecycle_lease_run_all",
+      "uri": "proc://wellmanifest-ticket-lifecycle/lease/run-all/v1",
+      "desc": "Run all read-only ticket lease conformance checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/lease_conformance.py:run_all",
+      "tags": ["ticket-lifecycle", "lease", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "ticket_lifecycle_split_plan_self_test",
+      "name": "ticket_lifecycle_split_plan_self_test",
+      "uri": "proc://wellmanifest-ticket-lifecycle/split-plan/self-test/v1",
+      "desc": "Run read-only split-plan self-test conformance checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/split_plan.py:self_test",
+      "tags": ["ticket-lifecycle", "split-plan", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "ticket_lifecycle_validate_split_plan",
+      "name": "ticket_lifecycle_validate_split_plan",
+      "uri": "proc://wellmanifest-ticket-lifecycle/split-plan/validate/v1",
+      "desc": "Validate a ticket split-plan document fail-closed.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/split_plan.py:validate_document",
+      "tags": ["ticket-lifecycle", "split-plan", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "ticket_lifecycle_pending_projection",
+      "name": "ticket_lifecycle_pending_projection",
+      "uri": "proc://wellmanifest-ticket-lifecycle/split-plan/pending-projection/v1",
+      "desc": "Compute the read-only pending projection of a ticket split-plan document.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/split_plan.py:pending_projection",
+      "tags": ["ticket-lifecycle", "split-plan", "projection"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "ticket_lifecycle_split_plan_digest",
+      "name": "ticket_lifecycle_split_plan_digest",
+      "uri": "proc://wellmanifest-ticket-lifecycle/split-plan/digest/v1",
+      "desc": "Compute the canonical SHA-256 digest of a ticket split-plan document.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/split_plan.py:plan_digest",
+      "tags": ["ticket-lifecycle", "split-plan", "digest"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document"],
+        "properties": {
+          "document": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    }
+  ]
+}
